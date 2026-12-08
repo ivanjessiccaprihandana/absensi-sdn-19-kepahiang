@@ -12,6 +12,7 @@ class Authenticate extends Middleware
      */
     protected function redirectTo(Request $request): ?string
     {
-        return $request->expectsJson() ? null : route('login');
+        // There is no standalone /login route; staff sign in through the Filament panel.
+        return $request->expectsJson() ? null : route('filament.auth.login');
     }
 }

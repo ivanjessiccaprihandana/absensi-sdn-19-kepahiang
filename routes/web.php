@@ -18,4 +18,6 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/rekap-presensi/pdf', [RekapPresensiController::class, 'download'])->name('rekap.presensi.pdf');
+Route::middleware('auth')->group(function () {
+    Route::get('/rekap-presensi/pdf', [RekapPresensiController::class, 'download'])->name('rekap.presensi.pdf');
+});
