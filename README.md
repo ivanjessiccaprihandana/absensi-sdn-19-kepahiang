@@ -1,66 +1,86 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Presensi SDN 19 Kepahiang
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Attendance system built for SDN 19 Kepahiang (an elementary school in Bengkulu, Indonesia). Teachers record student attendance per class, subject, and meeting, and staff download an attendance recap as PDF.
 
-## About Laravel
+> This is the first version of the project. The improved version is [sistem-absensi](https://github.com/ivanjessiccaprihandana/sistem-absensi).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+![Screenshot](docs/screenshot.png)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Master data (CRUD):** classes, subjects, students (name and class), and meetings (subject, class, date, meeting number).
+- **Attendance input:** choose a class, subject, and meeting, then mark each student as *Hadir*, *Izin* or *Tidak Hadir*. Saving again updates the existing records.
+- **Attendance recap** page with a **PDF download** (DomPDF). The download requires a signed-in user.
+- **Login rate limiting:** the Filament login form allows 5 attempts per minute.
 
-## Learning Laravel
+## Tech stack
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+![PHP](https://img.shields.io/badge/PHP-8.1+-777BB4?logo=php&logoColor=white)
+![Laravel](https://img.shields.io/badge/Laravel-10-FF2D20?logo=laravel&logoColor=white)
+![Filament](https://img.shields.io/badge/Filament-2-FDAE4B)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+- Laravel 10 and Filament 2 admin panel
+- barryvdh/laravel-dompdf for PDF export
+- MySQL (tests run on in-memory SQLite)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Local installation
 
-## Laravel Sponsors
+Requirements: PHP 8.1+ with the `intl` extension, Composer, Node.js and npm, and MySQL.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+# 1. Clone
+git clone https://github.com/ivanjessiccaprihandana/absensi-sdn-19-kepahiang.git
+cd absensi-sdn-19-kepahiang
 
-### Premium Partners
+# 2. Install dependencies
+composer install
+npm install
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+# 3. Environment
+cp .env.example .env          # Windows: copy .env.example .env
+php artisan key:generate
+# Create a MySQL database named absensi19 and set DB_USERNAME / DB_PASSWORD in .env
 
-## Contributing
+# 4. Database with demo users
+php artisan migrate --seed
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# 5. Build assets and run
+npm run build
+php artisan serve
+```
 
-## Code of Conduct
+Open http://localhost:8000/admin.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Demo accounts
 
-## Security Vulnerabilities
+| Email | Password |
+|---|---|
+| `test@example.com` | `password` |
+| `test2@example.com` | `password2` |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Created by `database/seeders/DatabaseSeeder.php`. There is no public registration: every account is a staff account. Change these passwords before deploying anywhere public.
 
-## License
+## Running tests
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan test
+```
+
+## Project structure
+
+```
+app/
+  Filament/Pages/          AttendancePage (input) and AttendanceRecapPage (recap)
+  Filament/Resources/      Class, Subject, Student, Meeting
+  Http/Controllers/        RekapPresensiController (PDF export)
+  Models/                  Attendances, Classes, Meetings, Student, Subject, User
+database/                  migrations and seeders
+resources/views/           Filament page views and the PDF template
+tests/Feature/             PDF access and login rate limiting tests
+```
+
+## Author
+
+**Ivan Dhany Jessicca Prihandana** · [GitHub @ivanjessiccaprihandana](https://github.com/ivanjessiccaprihandana)
